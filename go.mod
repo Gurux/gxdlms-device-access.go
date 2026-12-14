@@ -1,0 +1,15 @@
+module github.com/Gurux/gxdlms-device-access.go
+
+go 1.26.0
+
+require (
+	github.com/Gurux/gxcommon-go/v2 v2.0.3
+	github.com/Gurux/gxcompression-go v1.0.2
+	github.com/Gurux/gxdlms-go v1.0.20
+	golang.org/x/text v0.45.0
+)
+
+require (
+	github.com/Gurux/gxcommon-go v1.0.21 // indirect
+	golang.org/x/sys v0.51.0 // indirect
+)
