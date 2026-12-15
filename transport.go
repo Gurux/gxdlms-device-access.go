@@ -250,7 +250,13 @@ func (r *Reader) packetAttempt(ctx context.Context, data []byte, reply *dlms.GXR
 		p.Count = max(1, r.client.FrameSize(buffer))
 		if r.client.InterfaceType() == enums.InterfaceTypeHDLC || r.client.InterfaceType() == enums.InterfaceTypeHdlcWithModeE {
 			p.EOP = byte(0x7e)
-			p.Count = max(5, p.Count)
+			// An embedded 0x7e (including either FCS byte) can split a frame.
+			// Only the first receive needs to skip the opening flag.
+			if buffer.Available() == 0 {
+				p.Count = 5
+			} else {
+				p.Count = 1
+			}
 		}
 		deadline, _ := packetCtx.Deadline()
 		p.WaitTime = max(1, int(time.Until(deadline).Milliseconds()))
