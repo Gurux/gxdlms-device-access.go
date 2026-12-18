@@ -1,1 +1,12 @@
 /docs
+reader_test.go
+optical_test.go
+readout_test.go
+connection_test.go
+operations_test.go
+short_name_test.go
+association_test.go
+certificates_test.go
+compact_data_test.go
+image_update_test.go
+certificate_service_test.go

@@ -282,6 +282,19 @@ func (r *Reader) packetAttempt(ctx context.Context, data []byte, reply *dlms.GXR
 				return parseErr
 			}
 			if notify.IsComplete() && !notify.IsMoreData() {
+				if notify.Command() == enums.CommandDataNotification && notify.InvokeId()&0x40000000 != 0 {
+					frames, err := r.client.DataNotificationConfirm(notify)
+					if err != nil {
+						return err
+					}
+					for _, frame := range frames {
+						r.packetTrace(true, frame)
+						r.lastSend = time.Now()
+						if err := r.media.SendContext(packetCtx, frame, ""); err != nil {
+							return err
+						}
+					}
+				}
 				if r.options.OnNotification != nil {
 					observe(func() { r.options.OnNotification(notify.Value) })
 				}
