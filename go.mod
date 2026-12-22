@@ -5,7 +5,7 @@ go 1.26.0
 require (
 	github.com/Gurux/gxcommon-go/v2 v2.0.4
 	github.com/Gurux/gxcompression-go v1.0.2
-	github.com/Gurux/gxdlms-go v1.0.26
+	github.com/Gurux/gxdlms-go v1.0.31
 	golang.org/x/text v0.45.0
 )
 
